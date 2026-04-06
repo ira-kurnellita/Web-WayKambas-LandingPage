@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taman Nasional Way Kambas</title>
+  <style>
+    * {box-sizing:border-box}
+    body {font-family: Arial, sans-serif; margin:0; padding:0; scroll-behavior:smooth;}
+
+    /* Scroll Animation */
+    .animate {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      background: url('https://icoaas.polinela.ac.id/2020/wp-content/uploads/2020/02/Wisata-Taman-Nasional-Way-Kambas.jpg') no-repeat center/cover;
+      color:white;
+      text-align:center;
+      padding:120px 20px;
+    }
+
+    header h1 {font-size:60px; margin-bottom:10px;}
+    header p {font-size:20px; margin-bottom:20px;}
+
+    nav {background:#2e7d32; padding:12px; text-align:center; position:sticky; top:0;}
+    nav a {color:white; margin:0 15px; text-decoration:none; font-weight:bold;}
+
+    section {padding:50px 20px; max-width:1000px; margin:auto;}
+
+    .card {
+      background:#f4f4f4;
+      padding:20px;
+      margin:15px 0;
+      border-radius:12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn {
+      display:inline-block;
+      padding:10px 20px;
+      background:#ff9800;
+      color:white;
+      text-decoration:none;
+      border-radius:6px;
+      transition:0.3s;
+    }
+
+    .btn:hover {background:#e68900}
+
+    /* Gallery */
+    .gallery {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap:15px;
+    }
+
+    .gallery img {
+      width:100%;
+      border-radius:12px;
+      height:200px;
+      object-fit:cover;
+      transition:0.3s;
+    }
+
+    .gallery img:hover {transform: scale(1.05);}
+
+    /* Video */
+    .video-container {
+      position:relative;
+      padding-bottom:56.25%;
+      height:0;
+      overflow:hidden;
+      border-radius:12px;
+    }
+
+    .video-container iframe {
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+    }
+
+    footer {
+      background:#2e7d32;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="animate">
+  <h1>Taman Nasional Way Kambas</h1>
+  <p>Surga konservasi gajah di Lampung yang wajib dikunjungi</p>
+  <a href="https://ksdae.menlhk.go.id" class="btn" target="_blank">Kunjungi Website Resmi</a>
+</header>
+
+<nav>
+  <a href="#about">Tentang</a>
+  <a href="#aktivitas">Aktivitas</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#video">Video</a>
+  <a href="#lokasi">Lokasi</a>
+</nav>
+
+<section id="about" class="animate">
+  <h2>Tentang Way Kambas</h2>
+  <div class="card">
+    <p>Taman Nasional Way Kambas merupakan salah satu kawasan konservasi tertua di Indonesia yang terletak di Lampung. Kawasan ini dikenal sebagai pusat pelatihan gajah Sumatera serta habitat berbagai satwa langka seperti badak dan harimau Sumatera.</p>
+  </div>
+</section>
+
+<section id="aktivitas" class="animate">
+  <h2>Aktivitas Wisata</h2>
+  <div class="card">Melihat dan berinteraksi dengan gajah</div>
+  <div class="card">Safari alam dan pengamatan satwa liar</div>
+  <div class="card">Fotografi alam</div>
+</section>
+
+<section id="galeri" class="animate">
+  <h2>Galeri Foto</h2>
+  <div class="gallery">
+    <img src="https://i.ibb.co.com/FbSFHyFP/gajah1.jpg">
+    <img src="https://i.ibb.co.com/Cp0xjfq2/poster2.jpg">
+  </div>
+</section>
+
+<section id="video" class="animate">
+  <h2>Video Wisata</h2>
+  <div class="video-container">
+    <iframe src="img/Video1.mp4" frameborder="0" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section id="lokasi" class="animate">
+  <h2>Lokasi</h2>
+  <div class="card">
+    <p>Kabupaten Lampung Timur, Provinsi Lampung</p>
+    <a href="https://www.google.com/maps?q=Way+Kambas" target="_blank" class="btn">Lihat di Google Maps</a>
+  </div>
+</section>
+
+<footer class="animate">
+  <p>© 2026 Explore Way Kambas | Dibuat untuk pembelajaran</p>
+</footer>
+
+<script>
+  const elements = document.querySelectorAll('.animate');
+
+  function showOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    elements.forEach(el => {
+      const boxTop = el.getBoundingClientRect().top;
+
+      if (boxTop < triggerBottom) {
+        el.classList.add('show');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', showOnScroll);
+  window.addEventListener('load', showOnScroll);
+</script>
+
+</body>
+</html>
